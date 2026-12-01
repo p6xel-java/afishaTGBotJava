@@ -14,12 +14,10 @@ class KeyboardFactoryTest {
     void createsMainKeyboard() {
 
         ReplyKeyboardMarkup keyboard = keyboardFactory.createMainKeyboard();
-        assertNotNull(keyboard);
-        assertEquals(2, keyboard.getKeyboard().size());
-        assertEquals(1, keyboard.getKeyboard().get(0).size());
-        assertEquals(2, keyboard.getKeyboard().get(1).size());
-        assertEquals(KeyboardFactory.MAIN_MENU, keyboard.getKeyboard().get(0).get(0).getText());
+        assertEquals(3, keyboard.getKeyboard().size());
+        assertEquals(KeyboardFactory.EVENTS, keyboard.getKeyboard().get(0).get(0).getText());
         assertEquals(KeyboardFactory.REGISTER, keyboard.getKeyboard().get(1).get(0).getText());
         assertEquals(KeyboardFactory.HELP, keyboard.getKeyboard().get(1).get(1).getText());
+        assertEquals(KeyboardFactory.MAIN_MENU, keyboard.getKeyboard().get(2).get(0).getText());
     }
 }

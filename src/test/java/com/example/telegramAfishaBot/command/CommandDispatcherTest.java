@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
 class CommandDispatcherTest {
 
@@ -133,13 +134,11 @@ class CommandDispatcherTest {
             @Override
             public BotResponse execute(String arguments) {
                 return new BotResponse(arguments, false, false);
-            }
-        };
+            }};
 
         CommandDispatcher dispatcher = new CommandDispatcher(List.of(echoCommand));
 
-        BotResponse response = dispatcher
-                .dispatch("/echo Hello world", BOT_USERNAME).orElseThrow();
+        BotResponse response = dispatcher.dispatch("/echo Hello world", BOT_USERNAME).orElseThrow();
 
         assertEquals("Hello world", response.getText());
     }
@@ -148,5 +147,17 @@ class CommandDispatcherTest {
     void rejectsDuplicateCommands() {
 
         assertThrows(IllegalStateException.class, () -> new CommandDispatcher(List.of(new StartCommand(), new StartCommand())));
+    }
+
+    @Test
+    void handlesEventsButton() {
+
+        BotCommand eventsCommand = mock(BotCommand.class);
+        when(eventsCommand.getCommand()).thenReturn("/events");
+        when(eventsCommand.execute("")).thenReturn(new BotResponse("Ближайшие мероприятия", true, false));
+        CommandDispatcher dispatcher = new CommandDispatcher(List.of(eventsCommand));
+        BotResponse response = dispatcher.dispatch(KeyboardFactory.EVENTS, BOT_USERNAME).orElseThrow();
+        assertEquals("Ближайшие мероприятия", response.getText());
+        verify(eventsCommand).execute("");
     }
 }

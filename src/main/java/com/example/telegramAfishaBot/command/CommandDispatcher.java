@@ -60,6 +60,8 @@ public class CommandDispatcher {
         switch (text) {
             case KeyboardFactory.MAIN_MENU:
                 return "/start";
+            case KeyboardFactory.EVENTS:
+                return "/events";
             case KeyboardFactory.REGISTER:
                 return "/register";
             case KeyboardFactory.HELP:

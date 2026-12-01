@@ -16,12 +16,13 @@ public class HelpCommand implements BotCommand{
         String message = """
                 Доступные команды:
 
-                /start — главное меню
-                /help — список команд
-                /register — информация о регистрации
+                /start - главное меню
+                /events - ближайшие мероприятия
+                /event ID - информация о мероприятии
+                /help - список команд
+                /register - информация о регистрации
 
-                Новые возможности будут добавляться
-                по мере развития приложения.
+                Пример: /event 15
                 """;
         return new BotResponse(message, true, false);
     }

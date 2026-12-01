@@ -11,19 +11,24 @@ public class KeyboardFactory {
 
     public static final String MAIN_MENU = "\uD83C\uDFE0 Главное меню";
 
+    public static final String EVENTS = "🎭 Мероприятия";
+
     public static final String REGISTER = "\uD83D\uDCDD Регистрация";
 
     public static final String HELP = "❓ Помощь";
 
     public ReplyKeyboardMarkup createMainKeyboard() {
         KeyboardRow firstRow = new KeyboardRow();
-        firstRow.add(MAIN_MENU);
+        firstRow.add(EVENTS);
 
         KeyboardRow secondRow = new KeyboardRow();
         secondRow.add(REGISTER);
         secondRow.add(HELP);
 
-        return ReplyKeyboardMarkup.builder().keyboard(List.of(firstRow, secondRow))
+        KeyboardRow thirdRow = new KeyboardRow();
+        thirdRow.add(MAIN_MENU);
+
+        return ReplyKeyboardMarkup.builder().keyboard(List.of(firstRow, secondRow, thirdRow))
                 .resizeKeyboard(true)
                 .oneTimeKeyboard(false)
                 .selective(false)
