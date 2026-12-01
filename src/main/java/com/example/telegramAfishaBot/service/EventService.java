@@ -10,6 +10,7 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 
 @Service
@@ -26,9 +27,10 @@ public class EventService {
 
         return apiClient.getAllEvents().stream()
                 .filter(Objects::nonNull)
+                .filter(event -> event.getId() != null)
                 .filter(event -> event.getStartDateTime() != null)
                 .filter(event -> event.getStartDateTime().isAfter(now))
-                .sorted(Comparator.comparing(EventResponseDto::getStartDateTime))
+                .sorted(Comparator.comparing(EventResponseDto::getStartDateTime).thenComparing(EventResponseDto::getId))
                 .toList();
     }
 
@@ -38,6 +40,30 @@ public class EventService {
             throw new IllegalStateException("Ивент ID должно быть положительным числом");
         }
         return apiClient.getEventById(eventId);
+    }
+
+    public List<EventResponseDto> search(String query) {
+
+        if (query == null || query.isBlank()) {
+            throw new IllegalArgumentException("Запрос не должен быть пустым");
+        }
+
+        String normalizedQuery = normalize(query);
+
+        return getUpcomingEvents()
+                .stream()
+                .filter(event -> contains(event.getTitle(), normalizedQuery) || contains(event.getDescription(), normalizedQuery) || contains(event.getVenue(), normalizedQuery))
+                .toList();
+    }
+
+    private boolean contains(String value, String query) {
+
+        return value != null && normalize(value).contains(query);
+    }
+
+    private String normalize(String value) {
+
+        return value.strip().toLowerCase(Locale.ROOT).replace('ё', 'е');
     }
 
 }

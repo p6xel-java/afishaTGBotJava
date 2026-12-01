@@ -11,7 +11,7 @@ public class RegisterCommand implements BotCommand{
     }
 
     @Override
-    public BotResponse execute(String args) {
+    public BotResponse execute(long chatId, String args) {
         String message = """
                 Для покупки билетов потребуется
                 аккаунт на сайте Афиша.

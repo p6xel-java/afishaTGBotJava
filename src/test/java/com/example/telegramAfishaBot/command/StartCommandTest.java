@@ -19,7 +19,7 @@ class StartCommandTest {
     @Test
     void returnsWelcomeMessage() {
 
-        BotResponse response = command.execute("");
+        BotResponse response = command.execute(23, "");
 
         assertAll(
                 () -> assertNotNull(response),

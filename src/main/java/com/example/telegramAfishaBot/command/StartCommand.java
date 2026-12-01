@@ -12,7 +12,7 @@ public class StartCommand implements BotCommand{
     }
 
     @Override
-    public BotResponse execute(String args) {
+    public BotResponse execute(long chatId, String args) {
         String message = """
                 Привет! Добро пожаловать в Афишу!
                 
@@ -22,6 +22,7 @@ public class StartCommand implements BotCommand{
                 Уже доступно:
                 
                 🎭 Каталог ближайших мероприятий
+                🔍 Поиск мероприятий
                 📝 Подробная информация о событиях
                 
                 Покупка билетов и личный кабинет

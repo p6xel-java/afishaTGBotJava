@@ -34,7 +34,7 @@ class EventCommandTest {
 
         EventResponseDto event = EventResponseDto.builder().id(15L).title("Концерт").build();
         when(eventService.getEventById(15L)).thenReturn(event);
-        BotResponse response = eventCommand.execute("15");
+        BotResponse response = eventCommand.execute(23,"15");
         assertTrue(response.getText().contains("Концерт"));
         assertTrue(response.isShowKeyboard());
         assertFalse(response.isShowPhoto());
@@ -44,7 +44,7 @@ class EventCommandTest {
     @Test
     void rejectsMissingArguments() {
 
-        BotResponse response = eventCommand.execute("");
+        BotResponse response = eventCommand.execute(23,"");
         assertTrue(response.getText().contains("Укажи ID мероприятия"));
         verifyNoInteractions(eventService);
     }
@@ -54,7 +54,7 @@ class EventCommandTest {
     @Test
     void handlesEventNotFound() {
         when(eventService.getEventById(999L)).thenThrow(new AfishaApiException("Not found", 404));
-        BotResponse response = eventCommand.execute("999");
+        BotResponse response = eventCommand.execute(23,"999");
         assertEquals("Мероприятие не найдено.", response.getText());
     }
 
@@ -62,7 +62,7 @@ class EventCommandTest {
     void handlesUnavailableApi() {
 
         when(eventService.getEventById(15L)).thenThrow(new AfishaApiException("Service unavailable", 503));
-        BotResponse response = eventCommand.execute("15");
+        BotResponse response = eventCommand.execute(23, "15");
         assertTrue(response.getText().contains("Не удалось загрузить"));
     }
 }

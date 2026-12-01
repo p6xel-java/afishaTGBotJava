@@ -6,5 +6,5 @@ public interface BotCommand {
 
     String getCommand();
 
-    BotResponse execute(String args);
+    BotResponse execute(long chatId, String args);
 }

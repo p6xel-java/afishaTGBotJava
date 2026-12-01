@@ -12,19 +12,23 @@ public class CommandDispatcher {
     private final Map<String, BotCommand> commands;
 
     public CommandDispatcher(List<BotCommand> botCommands) {
+
         Map<String, BotCommand> registeredCommands = new HashMap<>();
-        for (BotCommand command: botCommands) {
+
+        for (BotCommand command : botCommands) {
             String name = command.getCommand().toLowerCase(Locale.ROOT);
+
             BotCommand previous = registeredCommands.putIfAbsent(name, command);
 
             if (previous != null) {
-                throw new IllegalStateException("Dublicate bot command " + name);
+                throw new IllegalStateException("Duplicate bot command '%s': %s and %s".formatted(name, previous.getClass().getSimpleName(), command.getClass().getSimpleName()));
             }
         }
+
         this.commands = Map.copyOf(registeredCommands);
     }
 
-    public Optional<BotResponse> dispatch(String text, String botUsername) {
+    public Optional<BotResponse> dispatch(long chatId, String text, String botUsername) {
         if (text == null || text.isBlank()) {
             return Optional.empty();
         }
@@ -49,7 +53,7 @@ public class CommandDispatcher {
             return Optional.of(new BotResponse("Неизвестная команда. Попробуйте /help", true, false));
         }
 
-        return Optional.of(command.execute(args));
+        return Optional.of(command.execute(chatId, args));
 
 
     }
@@ -62,6 +66,8 @@ public class CommandDispatcher {
                 return "/start";
             case KeyboardFactory.EVENTS:
                 return "/events";
+            case KeyboardFactory.SEARCH:
+                return "/search";
             case KeyboardFactory.REGISTER:
                 return "/register";
             case KeyboardFactory.HELP:

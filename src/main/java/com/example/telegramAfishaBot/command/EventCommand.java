@@ -22,7 +22,7 @@ public class EventCommand implements BotCommand{
     }
 
     @Override
-    public BotResponse execute(String args) {
+    public BotResponse execute(long chatId, String args) {
         if (args == null || args.isBlank()) {
             return new BotResponse("Укажи ID мероприятия.\n\n Пример: /event 15", true, false);
         }

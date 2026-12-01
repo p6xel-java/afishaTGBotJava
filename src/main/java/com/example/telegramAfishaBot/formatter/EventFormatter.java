@@ -76,4 +76,13 @@ public class EventFormatter {
 
         return result.substring(0, endIndex) + "…";
     }
+
+    public String formatCatalogItem(EventResponseDto event) {
+
+        return """
+            🎭 %s
+            📅 %s
+            💳 %s
+            """.formatted(normalizeText(event.getTitle(), "Без названия", 180), formatDate(event.getStartDateTime()), formatPrice(event.getPrice()));
+    }
 }

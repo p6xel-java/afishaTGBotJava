@@ -86,4 +86,44 @@ class EventServiceTest {
                 .startDateTime(startDateTime)
                 .build();
     }
+
+    @Test
+    void searchesEventsIgnoringCase() {
+
+        EventResponseDto event = createEvent(1L, LocalDateTime.now().plusDays(2));
+        event.setTitle("Джазовый концерт");
+        when(apiClient.getAllEvents()).thenReturn(List.of(event));
+        assertEquals(1, eventService.search("ДЖАЗ").size());
+    }
+
+    @Test
+    void searchesEventsByVenue() {
+
+        EventResponseDto event = createEvent(1L, LocalDateTime.now().plusDays(2));
+        event.setVenue("Эрмитаж");
+        when(apiClient.getAllEvents()).thenReturn(List.of(event));
+        assertEquals(1, eventService.search("эрмитаж").size());
+    }
+
+    @Test
+    void searchesEventsByDescription() {
+        EventResponseDto event = createEvent(1L, LocalDateTime.now().plusDays(2));
+        event.setDescription("Выставка современной живописи");
+        when(apiClient.getAllEvents()).thenReturn(List.of(event));
+        assertEquals(1, eventService.search("живописи").size());
+    }
+
+    @Test
+    void treatsYoAndYeEqually() {
+        EventResponseDto event = createEvent(1L, LocalDateTime.now().plusDays(2));
+        event.setTitle("Новогодняя ёлка");
+        when(apiClient.getAllEvents()).thenReturn(List.of(event));
+        assertEquals(1, eventService.search("елка").size());
+    }
+
+    @Test
+    void rejectsBlankSearchQuery() {
+        assertThrows(IllegalArgumentException.class, () -> eventService.search("   "));
+        verifyNoInteractions(apiClient);
+    }
 }
